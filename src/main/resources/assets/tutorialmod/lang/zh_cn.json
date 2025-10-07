@@ -1,0 +1,11 @@
+{
+  "item.tutorialmod.bismuth": "铋",
+  "item.tutorialmod.raw_bismuth": "生锈的铋",
+  "item.tutorialmod.explosion_gem": "爆炸宝石",
+  "item.tutorialmod.explosion_core": "爆炸核心",
+  "item.tutorialmod.explosion_book": "爆裂之书",
+
+  "block.tutorialmod.bismuth_block": "铋块",
+  "block.tutorialmod.bismuth_ore": "铋矿",
+  "block.tutorialmod.explosion_block": "炸弹方块",
+}

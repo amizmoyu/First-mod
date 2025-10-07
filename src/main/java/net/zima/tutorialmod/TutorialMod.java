@@ -1,0 +1,72 @@
+package net.zima.tutorialmod;
+
+import net.zima.tutorialmod.Attachments.ModAttachments;
+import net.zima.tutorialmod.block.ModBlocks;
+import net.zima.tutorialmod.events.ModEvents;
+import net.zima.tutorialmod.item.ModCreativeModeTabs;
+import net.zima.tutorialmod.item.ModItems;
+import net.zima.tutorialmod.menu.ModMenuTypes;
+import org.slf4j.Logger;
+import com.mojang.logging.LogUtils;
+
+import net.minecraft.world.item.CreativeModeTabs;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+
+@Mod(TutorialMod.MOD_ID)
+public class TutorialMod {
+
+    public static final String MOD_ID = "tutorialmod";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public TutorialMod(IEventBus modEventBus, ModContainer modContainer) {
+        modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::addCreative);
+
+        ModCreativeModeTabs.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
+        ModAttachments.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
+
+        NeoForge.EVENT_BUS.register(this);
+        NeoForge.EVENT_BUS.register(ModEvents.class);
+
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+    }
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.BISMUTH);
+            event.accept(ModItems.RAW_BISMUTH);
+            event.accept(ModItems.EXPLOSION_GEM);
+            event.accept(ModItems.EXPLOSION_CORE);
+            event.accept(ModItems.EXPLOSION_BOOK);
+        }
+
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(ModBlocks.BISMUTH_BLOCK);
+            event.accept(ModBlocks.BISMUTH_ORE);
+
+        }
+        if (event.getTabKey() == CreativeModeTabs.COMBAT){
+            event.accept(ModBlocks.EXPLOSION_BLOCK);
+        }
+    }
+
+
+    @SubscribeEvent
+    public void onServerStarting(ServerStartingEvent event) {
+    }
+}
