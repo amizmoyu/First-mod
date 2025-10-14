@@ -4,5 +4,6 @@
   "item.tutorialmod.explosion_gem": "Explosion_Gem",
   "item.tutorialmod.explosion_core": "Explosion_Core",
   "item.tutorialmod.explosion_book": "Explosion_Book",
-  "block.tutorialmod.explosion_block": "Explosion_Block"
+  "block.tutorialmod.explosion_block": "Explosion_Block",
+  "creativetab.tutorialmod.explosion_items": "Explosion_Items"
 }

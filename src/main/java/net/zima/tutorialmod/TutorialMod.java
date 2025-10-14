@@ -50,9 +50,6 @@ public class TutorialMod {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.BISMUTH);
             event.accept(ModItems.RAW_BISMUTH);
-            event.accept(ModItems.EXPLOSION_GEM);
-            event.accept(ModItems.EXPLOSION_CORE);
-            event.accept(ModItems.EXPLOSION_BOOK);
         }
 
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
